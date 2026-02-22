@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Calculater</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Phudu:wght@300..900&family=Playwrite+IT+Moderna:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Shadows+Into+Light&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            text-align: center;
+            display: flex;
+            background-color: beige;
+            padding: 36px;
+            align-items: center;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-field input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        h1 {
+            border-left: groove;
+            margin: 14px;
+            padding: 10px;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        button {
+            padding: 10px 20px 10px 20px;
+            margin: 1rem;
+            border-radius: 6px;
+            border-style: none;
+            background-color: aquamarine;
+            font-size: large;
+            cursor: pointer;
+        }
+        @media screen and (max-width: 430px) {
+           .box{
+            /* max-width: 80%;
+             */ 
+              display: flex; 
+              flex-direction: column;
+           }
+
+           h1{
+            border: none;
+           }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>student <br>percentage <br>converter</h1>
+        <div class="input-field">
+            <input type="number" value="" id="maths" placeholder="Maths">
+            <input type="number" value="" id="physics" placeholder="Physics">
+            <input type="number" value="" id="computer" placeholder="Computer">
+            <input type="number" value="" id="english" placeholder="English">
+            <button type="button" class="perbtn">Show Percentage</button>
+            <p class="para">...</p>
+
+        </div>
+    </div>
+
+    <script>
+
+        const btn = document.querySelector('.perbtn')
+
+        btn.addEventListener('click', () => {
+            const math = document.getElementById('maths').value
+            const phy = document.getElementById('physics').value
+            const comp = document.getElementById('computer').value
+            const eng = document.getElementById('english').value
+            const calcy = () => {
+                let showgrades = parseFloat(math) + parseFloat(phy) + parseFloat(comp) + parseFloat(eng)
+                // alert(showgrades)
+
+                let perc = (showgrades / 400) * 100
+                // alert(perc)
+
+                if (perc <= 100 && perc >= 80) {
+                    grade = "A"
+                } else if (perc <= 79 && perc >= 60) {
+                    grade = "B"
+                } else if (perc <= 59 && perc >= 40) {
+                    grade = "C"
+                } else if (perc <= 39 && perc >= 0) {
+                    grade = "FAIL"
+                }
+
+                if (perc >= 39) {
+                document.querySelector('.para').innerHTML = `Out of 400 Your Total is ${showgrades} And Your Percentage Is ${perc}  <br>Your Grade is ${grade} You Are Pass`
+                    
+                }else if(perc <=39){
+                document.querySelector('.para').innerHTML = `Out of 400 Your Total is ${showgrades} And Your Percentage Is ${perc}  <br>Your Grade is ${grade} Your Are Fail`
+
+                }
+
+            }
+            calcy()
+        })
+
+    </script>
+</body>
+
+</html>
